@@ -1,14 +1,14 @@
-package com.example.hardcoreteleport;
+
+package com.example.examplemod;
 
 import com.mojang.brigadier.arguments.DoubleArgumentType;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
 
-@Mod("hardcoreteleport")
+@Mod("examplemod")
 public class HardcoreTeleport {
 
     public HardcoreTeleport() {
@@ -25,7 +25,8 @@ public class HardcoreTeleport {
                         .then(Commands.argument("z", DoubleArgumentType.doubleArg())
                             .executes(context -> {
 
-                                ServerPlayer player = context.getSource().getPlayerOrException();
+                                ServerPlayer player =
+                                    context.getSource().getPlayerOrException();
 
                                 double x = DoubleArgumentType.getDouble(context, "x");
                                 double y = DoubleArgumentType.getDouble(context, "y");
