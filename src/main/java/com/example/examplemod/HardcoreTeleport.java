@@ -18,6 +18,7 @@ public class HardcoreTeleport {
 
         event.getDispatcher().register(
             Commands.literal("hardcoretp")
+                .requires(source -> true)
                 .then(Commands.argument("x", DoubleArgumentType.doubleArg())
                     .then(Commands.argument("y", DoubleArgumentType.doubleArg())
                         .then(Commands.argument("z", DoubleArgumentType.doubleArg())
