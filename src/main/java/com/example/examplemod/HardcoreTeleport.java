@@ -1,9 +1,9 @@
+
 package com.example.examplemod;
 
 import com.mojang.brigadier.arguments.DoubleArgumentType;
 import net.minecraft.commands.Commands;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
@@ -12,12 +12,10 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 public class HardcoreTeleport {
 
     public HardcoreTeleport() {
-        NeoForge.EVENT_BUS.register(HardcoreTeleport.class);
+        NeoForge.EVENT_BUS.addListener(this::registerCommands);
     }
 
-    @SubscribeEvent
-    public static void registerCommands(RegisterCommandsEvent event) {
-
+    private void registerCommands(RegisterCommandsEvent event) {
         event.getDispatcher().register(
             Commands.literal("hardcoretp")
                 .then(Commands.argument("x", DoubleArgumentType.doubleArg())
