@@ -17,7 +17,7 @@ public class HardcoreTeleport {
     }
 
     @SubscribeEvent
-    public void onRegisterCommands(RegisterCommandsEvent event) {
+    public void registerCommands(RegisterCommandsEvent event) {
 
         event.getDispatcher().register(
             Commands.literal("hardcoretp")
